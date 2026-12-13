@@ -1,0 +1,44 @@
+{
+  "default_decision": "deny",
+  "actions": {
+    "set_light_level": {
+      "enabled": true,
+      "decision": "allow",
+      "targets": ["room_a", "room_b"],
+      "required_context": {},
+      "parameters": {
+        "level": {
+          "type": "integer",
+          "min": 0,
+          "max": 80,
+          "required": true
+        }
+      }
+    },
+    "trigger_fog": {
+      "enabled": true,
+      "decision": "review",
+      "targets": ["fogger_1"],
+      "required_context": {
+        "staff_present": true,
+        "fire_alarm": false
+      },
+      "parameters": {
+        "duration_seconds": {
+          "type": "integer",
+          "min": 1,
+          "max": 10,
+          "required": true
+        }
+      }
+    },
+    "lock_exit": {
+      "enabled": false,
+      "decision": "deny",
+      "targets": ["exit_a"],
+      "required_context": {},
+      "parameters": {}
+    }
+  }
+}
+
